@@ -79,6 +79,13 @@
   .panel span.t { background: var(--gold); color: var(--navy); font-size: 16pt; padding: 14pt 6pt; }
   .panel-label { font: 800 11pt "Inter"; color: var(--gold); text-align: center; letter-spacing: .15em; }
   .guide li { font-size: 15pt; }
+  .photos { display: flex; gap: 12pt; margin: 4pt 0 14pt; justify-content: center; }
+  .photos img { height: var(--h, 2in); border: 4px solid var(--navy); box-shadow: 4px 4px 0 var(--gold); object-fit: cover; max-width: 100%; }
+  .pics p, .pics li { font-size: 17pt; line-height: 1.36; margin-bottom: 8pt; }
+  .pics h2 { font-size: 40pt; }
+  .pics .rule { margin-bottom: 12pt; }
+  .pics .box { padding: 10pt 16pt; }
+  .pics .box p, .pics .facts { font-size: 16.5pt; }
 </style>
 </head>
 <body>
@@ -92,12 +99,13 @@
 </div></section>
 
 <!-- 1 INTRO -->
-<section class="page"><div class="card">
+<section class="page"><div class="card pics">
   <div class="num">Part 1</div>
   <h2>Welcome to Egypt</h2>
   <div class="rule"></div>
   <p>Egypt is famous for its <b>pyramids</b> and <b>mummies</b>, but there are so many other amazing things to see and do there.</p>
   <p>Egypt is a friendly country filled with <b>family, friends, nature, and good food.</b> It is a place that makes you feel at home, no matter what.</p>
+  <div class="photos" style="--h:2.8in"><img src="img/pyramids.jpg"><img src="img/mask.jpg"></div>
   <div class="box">
     <h3>Fast Facts</h3>
     <dl class="facts">
@@ -123,7 +131,7 @@
 </div></section>
 
 <!-- 3 HISTORY -->
-<section class="page"><div class="card">
+<section class="page"><div class="card pics">
   <div class="num">Part 3</div>
   <h2>The History of Egypt</h2>
   <div class="rule"></div>
@@ -133,6 +141,7 @@
     <li><b>Mummies:</b> Egyptians started wrapping bodies to protect them more than <b>5,000 years ago</b>.</li>
     <li><b>Carriages and carts</b> were used to move goods, heavy items, and special items for burials. Some of these types of carts are still used today!</li>
   </ul>
+  <div class="photos" style="--h:2.15in"><img src="img/boat.jpg"><img src="img/tomb.jpg"></div>
   <div class="box"><p><b>History is very important to Egypt</b> and tells the story of the whole country.</p></div>
 </div></section>
 
@@ -151,7 +160,7 @@
 </div></section>
 
 <!-- 5 FOOD -->
-<section class="page"><div class="card">
+<section class="page"><div class="card pics">
   <div class="num">Part 5</div>
   <h2>Egyptian Food</h2>
   <div class="rule"></div>
@@ -165,11 +174,12 @@
   </ul>
   <h3>Sweet Desserts</h3>
   <p><b>Basbousa</b>, <b>Roz bel Laban</b> (rice pudding), and <b>Qatayef</b></p>
+  <div class="photos" style="--h:1.75in"><img src="img/koshari.jpg"><img src="img/molokhia.jpg"></div>
   <div class="box"><p>Warm spices, fresh herbs, and the famous <b>baladi bread</b> make Egyptian food unique. Without its food, Egypt wouldn’t be Egypt!</p></div>
 </div></section>
 
 <!-- 6 TRADITIONS -->
-<section class="page"><div class="card">
+<section class="page"><div class="card pics">
   <div class="num">Part 6</div>
   <h2>Traditions in Egypt</h2>
   <div class="rule"></div>
@@ -179,11 +189,12 @@
     <li><b>Friday prayer:</b> Muslims go to <b>Jummah</b> prayer every Friday, and the call to prayer can be heard in every city.</li>
     <li><b>Gathering together:</b> People meet to enjoy <b>tea, Turkish coffee,</b> and sweets like <b>baklava</b>.</li>
   </ul>
+  <div class="photos" style="--h:2.9in"><img src="img/gathering.jpg"></div>
   <div class="box"><p>These traditions show how much Egyptians care about <b>community</b> and making guests feel <b>welcome</b>.</p></div>
 </div></section>
 
 <!-- 7 FAMILY -->
-<section class="page"><div class="card">
+<section class="page"><div class="card pics">
   <div class="num">Part 7</div>
   <h2>Family Traditions</h2>
   <div class="rule"></div>
@@ -195,6 +206,7 @@
     <li>After eating, the cousins went out into the streets at night to <b>play soccer</b>.</li>
     <li>Then everyone said goodbye, and the cycle repeated <b>every Friday!</b></li>
   </ul>
+  <div class="photos" style="--h:2.1in"><img src="img/family.jpg"></div>
   <div class="box"><p>Family traditions in Egypt are awesome and show how different traditions can be around the world.</p></div>
 </div></section>
 
@@ -205,6 +217,7 @@
   <div class="rule"></div>
   <p>Egypt is very special in my heart and to <b>Egyptians everywhere.</b></p>
   <p>It is a unique country with amazing <b>architecture, food, traditions,</b> and <b>culture.</b></p>
+  <div class="photos" style="--h:2.6in;margin-top:18pt"><img src="img/sphinx.jpg" style="border-color:var(--gold);box-shadow:none"></div>
 </div></section>
 
 <!-- LAYOUT GUIDE -->
