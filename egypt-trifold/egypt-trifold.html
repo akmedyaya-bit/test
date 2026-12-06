@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Egypt – Trifold Board Panels</title>
+<style>
+  @page { size: letter portrait; margin: 0; }
+  @page wide { size: letter landscape; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #14254a; --gold: #c9962b; --gold-lt: #f3e3b8;
+    --sand: #fbf5e6; --red: #a3221c; --ink: #1d1d1d; --nile: #1f6f8b;
+  }
+  body { font-family: "Inter", sans-serif; color: var(--ink); }
+  .page {
+    width: 8.5in; height: 11in; page-break-after: always; break-after: page;
+    padding: 0.45in; background: var(--sand); position: relative; overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .card {
+    height: 100%; border: 6px solid var(--navy); outline: 3px solid var(--gold);
+    outline-offset: -14px; background: #fff; padding: 0.55in 0.55in 0.45in;
+    display: flex; flex-direction: column;
+  }
+  .num { font: 800 15pt "Inter"; letter-spacing: .25em; color: var(--gold); text-transform: uppercase; }
+  h2 {
+    font-family: "Caladea", serif; font-weight: 700; font-size: 44pt; line-height: 1.02;
+    color: var(--navy); margin: 4pt 0 10pt; text-transform: uppercase;
+  }
+  .rule { height: 6px; width: 2.2in; background: var(--gold); margin-bottom: 18pt; border-radius: 3px; }
+  p { font-size: 19pt; line-height: 1.42; margin-bottom: 13pt; }
+  b, strong { font-weight: 800; color: var(--navy); }
+  ul { list-style: none; margin-bottom: 12pt; }
+  li { font-size: 19pt; line-height: 1.38; padding-left: 30pt; position: relative; margin-bottom: 10pt; }
+  li::before { content: ""; position: absolute; left: 4pt; top: 9pt; width: 13pt; height: 13pt;
+    background: var(--gold); transform: rotate(45deg); }
+  h3 { font: 800 21pt "Inter"; color: var(--red); text-transform: uppercase; letter-spacing: .04em; margin: 6pt 0 8pt; }
+  .box { background: var(--gold-lt); border-left: 10px solid var(--gold); padding: 14pt 18pt; margin-top: auto; }
+  .box p, .box li { margin-bottom: 4pt; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 6pt 16pt; font-size: 19pt; }
+  .facts dt { font-weight: 800; color: var(--navy); }
+  .alert { background: #eaf4f7; border-left: 10px solid var(--nile); padding: 14pt 18pt; }
+  .alert h3 { color: var(--nile); }
+  .alert p { font-size: 17.5pt; margin-bottom: 8pt; }
+  .small p, .small li { font-size: 16.5pt; line-height:1.36; margin-bottom:10pt; }
+  .small h2 { font-size: 36pt; }
+  .small .alert p { font-size: 16pt; }
+
+  /* flag */
+  .flag { width: 100%; height: 1.5in; border: 3px solid var(--ink); margin-bottom: 18pt; display: flex; flex-direction: column; position: relative; }
+  .flag div { flex: 1; }
+  .flag .emblem { position: absolute; left: 50%; top: 50%; width: .5in; height: .45in; transform: translate(-50%,-50%);
+    background: var(--gold); clip-path: polygon(50% 0, 100% 25%, 85% 100%, 15% 100%, 0 25%); }
+  .color { display: flex; gap: 16pt; align-items: flex-start; margin-bottom: 13pt; }
+  .swatch { flex: none; width: 34pt; height: 34pt; border: 2px solid var(--ink); margin-top: 3pt; }
+  .color p { margin: 0; font-size: 18.5pt; }
+
+  /* title banner */
+  .title { page: wide; width: 11in; height: 8.5in; background: var(--navy); padding: .4in; }
+  .title .inner { height: 100%; border: 5px solid var(--gold); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; color: #fff; position: relative; }
+  .pyr { width: 0; height: 0; border-left: 1.3in solid transparent; border-right: 1.3in solid transparent;
+    border-bottom: 1.3in solid var(--gold); margin-bottom: .25in; }
+  .title h1 { font-family: "Caladea", serif; font-size: 150pt; letter-spacing: .12em; line-height: 1; color: #fff; }
+  .title .sub { font: 600 26pt "Inter"; color: var(--gold-lt); margin-top: .2in; letter-spacing: .03em; }
+  .title .bar { width: 4in; height: 6px; background: var(--gold); margin-top: .25in; }
+
+  .closing .card { background: var(--navy); color: #fff; justify-content: center; text-align: center; }
+  .closing h2 { color: var(--gold); }
+  .closing p { font-size: 26pt; line-height: 1.45; }
+  .closing b { color: var(--gold-lt); }
+  .closing .rule { margin: 0 auto 26pt; }
+
+  /* layout guide */
+  .guide h2 { font-size: 34pt; }
+  .board { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 8pt; border: 4px solid var(--navy); padding: 10pt; margin: 10pt 0 18pt; height: 4.2in; }
+  .panel { background: var(--sand); border: 2px dashed var(--gold); padding: 8pt; display: flex; flex-direction: column; gap: 6pt; }
+  .panel span { background: var(--navy); color: #fff; font: 700 11pt "Inter"; padding: 6pt; text-align: center; }
+  .panel span.t { background: var(--gold); color: var(--navy); font-size: 16pt; padding: 14pt 6pt; }
+  .panel-label { font: 800 11pt "Inter"; color: var(--gold); text-align: center; letter-spacing: .15em; }
+  .guide li { font-size: 15pt; }
+</style>
+</head>
+<body>
+
+<!-- TITLE BANNER -->
+<section class="page title"><div class="inner">
+  <div class="pyr"></div>
+  <h1>EGYPT</h1>
+  <div class="bar"></div>
+  <div class="sub">A Land of History, Culture &amp; Amazing Attractions</div>
+</div></section>
+
+<!-- 1 INTRO -->
+<section class="page"><div class="card">
+  <div class="num">Part 1</div>
+  <h2>Welcome to Egypt</h2>
+  <div class="rule"></div>
+  <p>Egypt is famous for its <b>pyramids</b> and <b>mummies</b>, but people often overlook the many other amazing things this country has to offer.</p>
+  <p>Egypt is a warm and welcoming country filled with <b>family, friends, nature, and good food.</b> It is a place that makes you feel at home, no matter what.</p>
+  <div class="box">
+    <h3>Fast Facts</h3>
+    <dl class="facts">
+      <dt>Location:</dt><dd>Northeastern corner of Africa</dd>
+      <dt>Capital:</dt><dd>Cairo</dd>
+      <dt>Language:</dt><dd>Arabic</dd>
+      <dt>Famous for:</dt><dd>Pyramids, mummies &amp; the Nile River</dd>
+    </dl>
+  </div>
+</div></section>
+
+<!-- 2 FLAG -->
+<section class="page"><div class="card">
+  <div class="num">Part 2</div>
+  <h2>The Egyptian Flag</h2>
+  <div class="rule"></div>
+  <div class="flag"><div style="background:#ce1126"></div><div style="background:#fff"></div><div style="background:#000"></div><span class="emblem"></span></div>
+  <p style="margin-bottom:16pt">The flag is an important part of Egypt’s history. Each color has a special meaning:</p>
+  <div class="color"><span class="swatch" style="background:#ce1126"></span><p><b>Red</b> stands for power, hope, and the sacrifices of the people who struggled against colonialism and oppression.</p></div>
+  <div class="color"><span class="swatch" style="background:#fff"></span><p><b>White</b> symbolizes peace, purity, and a bright future for the country.</p></div>
+  <div class="color"><span class="swatch" style="background:#000"></span><p><b>Black</b> represents the dark era of foreign occupation and injustice that Egyptians overcame.</p></div>
+  <div class="color"><span class="swatch" style="background:var(--gold)"></span><p><b>The Golden Eagle</b> in the center represents strength, power, and Arab identity.</p></div>
+</div></section>
+
+<!-- 3 HISTORY -->
+<section class="page"><div class="card">
+  <div class="num">Part 3</div>
+  <h2>The History of Egypt</h2>
+  <div class="rule"></div>
+  <p>Egypt’s history goes back a very long way. Ancient Egypt was founded around <b>3150–3100 BCE</b>, and its history is a big part of what makes the country famous today.</p>
+  <ul>
+    <li><b>The Pyramids</b> were built about <b>4,500 years ago</b> and still stand today.</li>
+    <li><b>Mummies:</b> Egyptians were wrapping and preserving their dead more than <b>5,000 years ago</b>.</li>
+    <li><b>Carriages and carts</b> were used to move goods, heavy items, and religious items for burials. Some of these types of carts are still used today!</li>
+  </ul>
+  <div class="box"><p><b>History is very important to Egypt</b> and helps tell the story of the whole country.</p></div>
+</div></section>
+
+<!-- 4 NILE -->
+<section class="page"><div class="card small">
+  <div class="num">Part 4</div>
+  <h2>The Nile River: The Source of Life</h2>
+  <div class="rule"></div>
+  <p>The Nile is one of the <b>longest rivers in the world.</b> It flows north through northeastern Africa and empties into the <b>Mediterranean Sea</b> on Egypt’s coast.</p>
+  <p>For thousands of years, Egyptians have lived along its banks. The Nile gave them <b>fresh water</b>, helped farmers <b>grow crops</b> in the dry desert, provided <b>fish</b>, and was a highway for moving goods. Its yearly floods left behind rich soil for farming. Even today, most of Egypt’s cities and farms sit along the Nile and its delta.</p>
+  <div class="alert">
+    <h3>A Modern Challenge: The Ethiopian Dam</h3>
+    <p>Ethiopia built the <b>Grand Ethiopian Renaissance Dam (GERD)</b> on the Blue Nile, which supplies most of the Nile’s water. It is the largest dam in Africa.</p>
+    <p>Because Egypt gets almost all of its fresh water from the Nile, Egypt worries the dam could reduce the water reaching the country. This has caused a <b>serious political conflict between Egypt and Ethiopia</b>, and the two countries are still trying to reach an agreement.</p>
+  </div>
+</div></section>
+
+<!-- 5 FOOD -->
+<section class="page"><div class="card">
+  <div class="num">Part 5</div>
+  <h2>Egyptian Food</h2>
+  <div class="rule"></div>
+  <p>Egyptian food is a blend of <b>Mediterranean</b> and <b>North African</b> cooking, with some Greek influence too!</p>
+  <h3>Famous Dishes</h3>
+  <ul>
+    <li><b>Koshari</b> – rice, lentils, and pasta with tomato sauce</li>
+    <li><b>Ta’ameya</b> – Egyptian falafel</li>
+    <li><b>Molokhia</b> – a green leafy stew <i>(my favorite!)</i></li>
+    <li><b>Mahshi</b> – stuffed vegetables</li>
+  </ul>
+  <h3>Sweet Desserts</h3>
+  <p><b>Basbousa</b>, <b>Roz bel Laban</b> (rice pudding), and <b>Qatayef</b></p>
+  <div class="box"><p>Warm spices, fresh herbs, and the famous <b>baladi bread</b> make Egyptian food unique. Without its food, Egypt wouldn’t be Egypt!</p></div>
+</div></section>
+
+<!-- 6 TRADITIONS -->
+<section class="page"><div class="card">
+  <div class="num">Part 6</div>
+  <h2>Traditions in Egypt</h2>
+  <div class="rule"></div>
+  <p>Traditions are different everywhere. Here are some that are popular across Egypt:</p>
+  <ul>
+    <li><b>Summer at the beach:</b> Many families visit the famous beaches of <b>Sharm El-Sheikh</b> around July.</li>
+    <li><b>Friday prayer:</b> Muslims go to <b>Jummah</b> prayer every Friday, and the call to prayer can be heard in every city.</li>
+    <li><b>Gathering together:</b> People meet to enjoy <b>tea, Turkish coffee,</b> and sweets like <b>baklava</b>.</li>
+  </ul>
+  <div class="box"><p>These traditions show how strong <b>community and hospitality</b> are in Egyptian culture.</p></div>
+</div></section>
+
+<!-- 7 FAMILY -->
+<section class="page"><div class="card">
+  <div class="num">Part 7</div>
+  <h2>Family Traditions</h2>
+  <div class="rule"></div>
+  <h3>An Interview with My Mom</h3>
+  <p>I interviewed my mom about what life in Egypt was like when she was a kid. Every <b>Friday</b>, which is the weekend in Egypt, was family day:</p>
+  <ul>
+    <li>Everyone went to <b>Grandma’s house</b> to meet up with cousins.</li>
+    <li>The family ate <b>dinner together</b> and enjoyed special Egyptian desserts.</li>
+    <li>After eating, the cousins went out into the streets at night to <b>play soccer</b>.</li>
+    <li>Then everyone said goodbye, and the cycle repeated <b>every Friday!</b></li>
+  </ul>
+  <div class="box"><p>Family traditions in Egypt are awesome and show how different traditions can be around the world.</p></div>
+</div></section>
+
+<!-- 8 CONCLUSION -->
+<section class="page closing"><div class="card">
+  <div class="num">Conclusion</div>
+  <h2>Why Egypt Is Special</h2>
+  <div class="rule"></div>
+  <p>Egypt is very special in my heart and to <b>Egyptians everywhere.</b></p>
+  <p>It is a unique country with amazing <b>architecture, food, traditions,</b> and <b>culture.</b></p>
+</div></section>
+
+<!-- LAYOUT GUIDE -->
+<section class="page guide"><div class="card">
+  <div class="num">For you, not the board</div>
+  <h2>Board Layout Guide</h2>
+  <div class="rule"></div>
+  <div class="board">
+    <div class="panel"><div class="panel-label">LEFT</div><span>1 · Welcome to Egypt</span><span>2 · The Flag</span><span>3 · History</span></div>
+    <div class="panel"><div class="panel-label">CENTER</div><span class="t">EGYPT TITLE BANNER</span><span style="padding:30pt 6pt">4 · The Nile River</span><span>+ your best photos (pyramids, King Tut mask)</span></div>
+    <div class="panel"><div class="panel-label">RIGHT</div><span>5 · Food</span><span>6 · Traditions</span><span>7 · Family Traditions</span><span>Conclusion</span></div>
+  </div>
+  <ul>
+    <li>Read left → center → right, like a book.</li>
+    <li>Print in color. Trim around the outside border of each card and glue to the board.</li>
+    <li>If a panel is crowded, print at 85–90% scale.</li>
+    <li>Put your photos next to the card they match (food photos by Food, family photo by Family Traditions).</li>
+  </ul>
+</div></section>
+
+</body>
+</html>
